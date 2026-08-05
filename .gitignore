@@ -1,5 +1,7 @@
-output/
-target/
+/output/
+/target/
+/build/
+/dist/
 *.dat
 *.PDS
 *.h5
