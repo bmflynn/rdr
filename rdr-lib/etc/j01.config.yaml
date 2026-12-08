@@ -167,7 +167,10 @@ products:
     gran_len: 37405000
     sensor: OMPS-NP
     apids:
-      - { "num": 561, "name": "NP", "max_expected": 256 }
+      - { "num": 561, "name": "NP", "max_expected": 1536}
+      - { "num": 593, "name": "NP_RF", "max_expected": 1536}
+      - { "num": 609, "name": "NP_RF_CMP", "max_expected": 1536}
+      - { "num": 617, "name": "NP_CMP", "max_expected": 1536}
 
   - product_id: ROTCS
     short_name: OMPS-TCSCIENCE-RDR
@@ -175,16 +178,10 @@ products:
     gran_len: 37405000
     sensor: OMPS-TC
     apids:
-      - { "num": 564, "name": "NTC", "max_expected": 256 }
-
-  - product_id: ROLPS
-    short_name: OMPS-LPSCIENCE-RDR
-    type_id: SCIENCE
-    gran_len: 37437000
-    sensor: OMPS-LP
-    apids:
-      - { "num": 562, "name": "LP1", "max_expected": 1 }
-      - { "num": 563, "name": "LP2", "max_expected": 1 }
+      - { "num": 560, "name": "NTC", "max_expected": 7936 }
+      - { "num": 592, "name": "NTC_RF", "max_expected": 7936 }
+      - { "num": 608, "name": "NTC_RF_CMP", "max_expected": 7936 }
+      - { "num": 616, "name": "NTC_CMP", "max_expected": 7936 }
 
   - product_id: RNSCA
     primary: false
