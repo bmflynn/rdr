@@ -1,6 +1,8 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 
-use ccsds::spacepacket::{Apid, Packet, PacketGroup, TimecodeDecoder};
+use ccsds::spacepacket::timecode::{PacketTimeDecoder, StaticTimeDecoder};
+use ccsds::spacepacket::{Apid, Packet, PacketGroup};
+use ccsds::timecode::cds;
 use tracing::{trace, warn};
 
 use crate::{
@@ -218,7 +220,7 @@ pub struct PacketTimeIter<P>
 where
     P: Iterator<Item = PacketGroup>,
 {
-    time_decoder: TimecodeDecoder,
+    time_decoder: StaticTimeDecoder<cds::Decoder>,
     groups: P,
     cache: VecDeque<(Packet, Time)>,
 }
@@ -228,12 +230,10 @@ where
     P: Iterator<Item = PacketGroup>,
 {
     pub fn new(groups: P) -> Self {
+        let tc = StaticTimeDecoder::new(ccsds::timecode::cds::Decoder::new(2, 2));
         PacketTimeIter {
             cache: VecDeque::default(),
-            time_decoder: TimecodeDecoder::new(ccsds::timecode::Format::Cds {
-                num_day: 2,
-                num_submillis: 2,
-            }),
+            time_decoder: tc,
             groups,
         }
     }
@@ -253,7 +253,7 @@ where
                 "should never get empty packet group"
             );
             let first = &group.packets[0];
-            let Ok(epoch) = self.time_decoder.decode(first) else {
+            let Ok(Some(epoch)) = self.time_decoder.decode(&first) else {
                 warn!("failed to decode time from {:?}", first);
                 return None;
             };

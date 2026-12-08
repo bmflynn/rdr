@@ -45,9 +45,8 @@ impl Time {
 
     /// Create [Time] from IET microseconds.
     pub fn from_iet(micros: u64) -> Self {
-        Self(Epoch::from_tai_seconds(
-            (micros + Self::IET_DELTA) as f64 / 1_000_000.0,
-        ))
+        let s = ((micros + Self::IET_DELTA) as f64 / 1_000.0).round() / 1000.0;
+        Self(Epoch::from_tai_seconds(s))
     }
 
     /// Return UTC microseconds since Jan 1, 1970
@@ -56,7 +55,8 @@ impl Time {
     }
     /// Return TAI microseconds since Jan 1, 1958
     pub fn iet(&self) -> u64 {
-        self.0.to_tai(hifitime::Unit::Microsecond) as u64 - Self::IET_DELTA
+        let t = (self.0.to_tai(hifitime::Unit::Microsecond) / 1000.0).round() * 1000.0;
+        t as u64 - Self::IET_DELTA
     }
 
     /// Format ourself using the provided format string.
