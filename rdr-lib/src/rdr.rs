@@ -9,7 +9,7 @@ use std::{
 use tracing::{debug, trace};
 
 use crate::{
-    config::get_default,
+    config::{get_default, ApidSpec},
     error::{Error, RdrError, Result},
     Time,
 };
@@ -139,11 +139,7 @@ impl RdrData {
     pub fn new(sat: &SatSpec, product: &ProductSpec, time: &Time) -> Self {
         Self {
             short_name: product.short_name.to_string(),
-            apid_list: product
-                .apids
-                .iter()
-                .map(|a| (a.num, ApidInfo::new(&a.name, a.num)))
-                .collect(),
+            apid_list: product.apids.iter().map(|a| (a.num, a.into())).collect(),
             header: StaticHeader::new(time, sat.short_name.to_string(), product),
             trackers: HashMap::default(),
             ap_storage: VecDeque::default(),
@@ -160,7 +156,6 @@ impl RdrData {
             .apid_list
             .get_mut(&pkt.header.apid)
             .ok_or(RdrError::InvalidPacket(pkt.header))?;
-        info.pkts_reserved += 1;
         info.pkts_received += 1;
 
         let pkt_size =
@@ -198,23 +193,19 @@ impl RdrData {
                 .get_mut(apid)
                 .expect("apid_list must be init'd in new");
             info.pkt_tracker_start_idx = tracker_offset;
-            tracker_offset += info.pkts_received;
+            tracker_offset += info.pkts_reserved;
         }
 
         // Fill out computed header fields
         let mut header = self.header.clone();
         header.pkt_tracker_offset = header.apid_list_offset
-            + u32::try_from(apid_list.len() * ApidInfo::LEN).map_err(RdrError::IntError)?;
-        let tracker_count: u32 = self
-            .trackers
-            .values()
-            .map(|v| u32::try_from(v.len()).expect("number of trackers does not fit in u32"))
-            .sum();
+            + u32::try_from(self.apid_list.len() * ApidInfo::LEN).map_err(RdrError::IntError)?;
+        let tracker_count: u32 = self.apid_list.values().map(|info| info.pkts_reserved).sum();
         header.ap_storage_offset =
             header.pkt_tracker_offset + tracker_count * PacketTracker::LEN as u32;
         header.next_pkt_position = self.ap_storage_offset as u32;
 
-        // start by writing static header
+        // Start by writing static header
         let mut data = Vec::from(header.as_bytes());
 
         // Write apid list in the order in which apids were first seen.
@@ -222,16 +213,22 @@ impl RdrData {
             let info = apid_list
                 .get(apid)
                 .expect("apid_list must be init'd in new");
+
             data.extend_from_slice(&info.as_bytes());
         }
 
         // Write trackers. This must be done in apid list order because that's how we set the
         // info.pkt_tracker_start_idx above.
-        for apid in &apids {
-            if let Some(trackers) = self.trackers.get(apid) {
-                for tracker in trackers {
-                    data.extend_from_slice(&tracker.as_bytes());
-                }
+        for apid in apids {
+            let info = self.apid_list.get(apid).unwrap();
+            let Some(trackers) = self.trackers.get(&apid) else {
+                continue;
+            };
+            for tracker in trackers {
+                data.extend_from_slice(&tracker.as_bytes());
+            }
+            for _ in trackers.len()..info.pkts_reserved as usize {
+                data.extend_from_slice(&PacketTracker::default().as_bytes());
             }
         }
 
@@ -699,6 +696,18 @@ pub struct ApidInfo {
     pub pkts_received: u32,
 }
 
+impl From<&ApidSpec> for ApidInfo {
+    fn from(value: &ApidSpec) -> Self {
+        Self {
+            name: value.name.clone(),
+            value: value.num.into(),
+            pkt_tracker_start_idx: 0,
+            pkts_reserved: u32::try_from(value.max_expected).unwrap(),
+            pkts_received: 0,
+        }
+    }
+}
+
 impl ApidInfo {
     pub const LEN: usize = 32;
 
@@ -761,8 +770,21 @@ pub struct PacketTracker {
     pub fill_percent: i32,
 }
 
+impl Default for PacketTracker {
+    fn default() -> Self {
+        Self {
+            obs_time: Default::default(),
+            sequence_number: Default::default(),
+            size: Default::default(),
+            offset: Self::NOT_RECEIVED,
+            fill_percent: Default::default(),
+        }
+    }
+}
+
 impl PacketTracker {
     pub const LEN: usize = 24;
+    pub const NOT_RECEIVED: i32 = -1;
 
     #[must_use]
     pub fn as_bytes(&self) -> [u8; Self::LEN] {
@@ -803,6 +825,9 @@ pub struct CommonRdr {
 
 impl CommonRdr {
     pub fn from_bytes(data: &[u8]) -> Result<Self> {
+        if data.len() < StaticHeader::LEN {
+            return Err(Error::NotEnoughBytes("static header"));
+        }
         let static_header = StaticHeader::from_bytes(&data[..StaticHeader::LEN])?;
         let mut apid_list: Vec<ApidInfo> = Vec::default();
         let start = static_header.apid_list_offset as usize;

@@ -68,7 +68,13 @@ pub fn extract<I: AsRef<Path>, O: AsRef<Path>>(
                 continue;
             };
 
-            let common_rdr = CommonRdr::from_bytes(data)?;
+            let common_rdr = match CommonRdr::from_bytes(data) {
+                Ok(c) => c,
+                Err(err) => {
+                    warn!("failed to decode rdr: {err}");
+                    continue;
+                }
+            };
             let fpfx = format!("{short_name}_{id}");
             let fpath = outdir.join(format!("{fpfx}.json"));
             let file = File::create(&fpath).with_context(|| format!("creating {fpath:?}"))?;
