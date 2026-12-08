@@ -17,6 +17,8 @@ use tracing_subscriber::EnvFilter;
 
 use rdr::config::get_default_content;
 
+use crate::command_dump::DumpType;
+
 fn version() -> &'static str {
     concat!(
         env!("CARGO_PKG_VERSION"),
@@ -92,13 +94,18 @@ enum Commands {
         #[arg(value_name = "path")]
         input: Vec<PathBuf>,
     },
-    /// Dump raw spacepacket data to Level-0 PDS files.
+    /// Dump raw spacepacket data to Level-0 files.
     ///
-    /// Level-0 PDS files will follow the NASA Level-0 naming conventions.
+    /// If `--type` is 'rdr' the output will be named like a standard Level-0 PDS file, if
+    /// 'blob' the output name will be the name of the input with the `pds.dat` extension.
     Dump {
         /// RDR file to dump
         #[arg(value_name = "path")]
         input: PathBuf,
+
+        /// Input data type.
+        #[arg(short = 't', long = "type", value_enum)]
+        dtype: DumpType,
     },
     /// Aggregate multiple RDRs into a single aggregated RDR.
     Aggr {
@@ -174,9 +181,10 @@ fn main() -> Result<()> {
         } => {
             crate::command_create::create(configs.satellite, configs.config, &input, output)?;
         }
-        Commands::Dump { input } => {
-            crate::command_dump::dump(&input, true)?;
-        }
+        Commands::Dump { input, dtype } => match dtype {
+            DumpType::Rdr => crate::command_dump::dump(&input, true)?,
+            DumpType::Blob => crate::command_dump::dump_blob(&input)?,
+        },
         Commands::Config { satellite } => {
             let Some(content) = get_default_content(&satellite) else {
                 bail!("no config for {satellite}");

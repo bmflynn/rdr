@@ -13,6 +13,14 @@ use tracing::{debug, info, trace, warn};
 
 const SUPPORTED_SENSORS: [&str; 4] = ["VIIRS", "CRIS", "ATMS", "OMPS"];
 
+#[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, clap::ValueEnum)]
+pub enum DumpType {
+    // Input is RDR H5 format
+    Rdr,
+    // Inpuyt is Common RDR blob
+    Blob,
+}
+
 enum DatasetType<'a> {
     Science(&'a str),
     Spacecraft(u16),
@@ -216,6 +224,46 @@ pub fn dump(input: &Path, spacecraft: bool) -> Result<()> {
             }
         } else {
             debug!("Failed to open {group_path}, assuming it does not exist");
+        }
+    }
+
+    Ok(())
+}
+
+pub fn dump_blob(input: &Path) -> Result<()> {
+    let data = fs::read(input)?;
+
+    let header = StaticHeader::from_bytes(&data).context("decoding static header")?;
+    trace!("{header:?}");
+
+    let start = header.apid_list_offset as usize;
+    let end = start + ApidInfo::LEN * usize::try_from(header.num_apids)?;
+    let apids = ApidInfo::all_from_bytes(&data[start..end]).context("decoding apidlist")?;
+
+    debug!("{input:?} num_apids={}", apids.len());
+
+    let dest = input.with_extension("pkts.dat");
+    let mut file = fs::File::create(&dest).context("opening output")?;
+    for apid in &apids {
+        debug!(
+            "reading {}({}) pkts_received={}",
+            apid.name, apid.value, apid.pkts_received
+        );
+        trace!("{:?}", apid);
+
+        let mut tracker_offset = header.pkt_tracker_offset as usize
+            + apid.pkt_tracker_start_idx as usize * PacketTracker::LEN;
+        for _ in 0..apid.pkts_received {
+            let tracker = PacketTracker::from_bytes(&data[tracker_offset..])
+                .context("decoding packet tracker")?;
+            trace!("{:?}", tracker);
+            tracker_offset += PacketTracker::LEN;
+            if tracker.offset == NO_PACKETS_RECEIVED {
+                continue;
+            }
+            let start = header.ap_storage_offset as usize + usize::try_from(tracker.offset)?;
+            let end = start + usize::try_from(tracker.size)?;
+            file.write_all(&data[start..end])?;
         }
     }
 
