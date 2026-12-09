@@ -242,7 +242,12 @@ pub fn dump_blob(input: &Path) -> Result<()> {
 
     debug!("{input:?} num_apids={}", apids.len());
 
-    let dest = input.with_extension("pkts.dat");
+    let dest = input
+        .with_extension("pkts.dat")
+        .file_name()
+        .unwrap()
+        .to_string_lossy()
+        .to_string();
     let mut file = fs::File::create(&dest).context("opening output")?;
     for apid in &apids {
         debug!(
