@@ -19,6 +19,8 @@ rdrs:
     packed_with: [RNSCA]
   - product: ROTCS
     packed_with: [RNSCA]
+  - product: ROLPS
+    packed_with: [RNSCA]
 
 products:
   - product_id: RVIRS
@@ -28,34 +30,34 @@ products:
     sensor: VIIRS
     gran_len: 85350000
     apids:
-      - { "num": 825, "name": "CAL", "max_expected": 1152 }
-      - { "num": 821, "name": "DNB", "max_expected": 816 }
-      - { "num": 827, "name": "DNB_HGA", "max_expected": 816 }
-      - { "num": 828, "name": "DNB_HGB", "max_expected": 816 }
-      - { "num": 823, "name": "DNB_LGS", "max_expected": 816 }
-      - { "num": 822, "name": "DNB_MGS", "max_expected": 816 }
-      - { "num": 826, "name": "ENG", "max_expected": 48 }
-      - { "num": 818, "name": "I01", "max_expected": 1584 }
-      - { "num": 819, "name": "I02", "max_expected": 1584 }
-      - { "num": 820, "name": "I03", "max_expected": 1584 }
-      - { "num": 813, "name": "I04", "max_expected": 1584 }
-      - { "num": 817, "name": "I05", "max_expected": 1584 }
-      - { "num": 804, "name": "M01", "max_expected": 816 }
-      - { "num": 803, "name": "M02", "max_expected": 816 }
-      - { "num": 802, "name": "M03", "max_expected": 816 }
-      - { "num": 800, "name": "M04", "max_expected": 816 }
-      - { "num": 801, "name": "M05", "max_expected": 816 }
-      - { "num": 805, "name": "M06", "max_expected": 816 }
-      - { "num": 806, "name": "M07", "max_expected": 816 }
-      - { "num": 809, "name": "M08", "max_expected": 816 }
-      - { "num": 807, "name": "M09", "max_expected": 816 }
-      - { "num": 808, "name": "M10", "max_expected": 816 }
-      - { "num": 810, "name": "M11", "max_expected": 816 }
-      - { "num": 812, "name": "M12", "max_expected": 816 }
-      - { "num": 811, "name": "M13", "max_expected": 816 }
-      - { "num": 816, "name": "M14", "max_expected": 816 }
-      - { "num": 815, "name": "M15", "max_expected": 816 }
-      - { "num": 814, "name": "M16", "max_expected": 816 }
+      - { "num": 825, "name": "CAL" }
+      - { "num": 821, "name": "DNB" }
+      - { "num": 827, "name": "DNB_HGA" }
+      - { "num": 828, "name": "DNB_HGB" }
+      - { "num": 823, "name": "DNB_LGS" }
+      - { "num": 822, "name": "DNB_MGS" }
+      - { "num": 826, "name": "ENG" }
+      - { "num": 818, "name": "I01" }
+      - { "num": 819, "name": "I02" }
+      - { "num": 820, "name": "I03" }
+      - { "num": 813, "name": "I04" }
+      - { "num": 817, "name": "I05" }
+      - { "num": 804, "name": "M01" }
+      - { "num": 803, "name": "M02" }
+      - { "num": 802, "name": "M03" }
+      - { "num": 800, "name": "M04" }
+      - { "num": 801, "name": "M05" }
+      - { "num": 805, "name": "M06" }
+      - { "num": 806, "name": "M07" }
+      - { "num": 809, "name": "M08" }
+      - { "num": 807, "name": "M09" }
+      - { "num": 808, "name": "M10" }
+      - { "num": 810, "name": "M11" }
+      - { "num": 812, "name": "M12" }
+      - { "num": 811, "name": "M13" }
+      - { "num": 816, "name": "M14" }
+      - { "num": 815, "name": "M15" }
+      - { "num": 814, "name": "M16" }
 
   - product_id: RCRIS
     primary: true
@@ -64,89 +66,89 @@ products:
     sensor: CrIS
     gran_len: 31997000
     apids:
-      - { "num": 1289, "name": "EIGHT_S_SCI", "max_expected": 5 }
-      - { "num": 1290, "name": "ENG", "max_expected": 1 }
-      - { "num": 1315, "name": "NLW1", "max_expected": 121 }
-      - { "num": 1316, "name": "NLW2", "max_expected": 121 }
-      - { "num": 1317, "name": "NLW3", "max_expected": 121 }
-      - { "num": 1318, "name": "NLW4", "max_expected": 121 }
-      - { "num": 1319, "name": "NLW5", "max_expected": 121 }
-      - { "num": 1320, "name": "NLW6", "max_expected": 121 }
-      - { "num": 1321, "name": "NLW7", "max_expected": 121 }
-      - { "num": 1322, "name": "NLW8", "max_expected": 121 }
-      - { "num": 1323, "name": "NLW9", "max_expected": 121 }
-      - { "num": 1324, "name": "NMW1", "max_expected": 121 }
-      - { "num": 1325, "name": "NMW2", "max_expected": 121 }
-      - { "num": 1326, "name": "NMW3", "max_expected": 121 }
-      - { "num": 1327, "name": "NMW4", "max_expected": 121 }
-      - { "num": 1328, "name": "NMW5", "max_expected": 121 }
-      - { "num": 1329, "name": "NMW6", "max_expected": 121 }
-      - { "num": 1330, "name": "NMW7", "max_expected": 121 }
-      - { "num": 1331, "name": "NMW8", "max_expected": 121 }
-      - { "num": 1332, "name": "NMW9", "max_expected": 121 }
-      - { "num": 1333, "name": "NSW1", "max_expected": 121 }
-      - { "num": 1334, "name": "NSW2", "max_expected": 121 }
-      - { "num": 1335, "name": "NSW3", "max_expected": 121 }
-      - { "num": 1336, "name": "NSW4", "max_expected": 121 }
-      - { "num": 1337, "name": "NSW5", "max_expected": 121 }
-      - { "num": 1338, "name": "NSW6", "max_expected": 121 }
-      - { "num": 1339, "name": "NSW7", "max_expected": 121 }
-      - { "num": 1340, "name": "NSW8", "max_expected": 121 }
-      - { "num": 1341, "name": "NSW9", "max_expected": 121 }
-      - { "num": 1342, "name": "SLW1", "max_expected": 9 }
-      - { "num": 1343, "name": "SLW2", "max_expected": 9 }
-      - { "num": 1344, "name": "SLW3", "max_expected": 9 }
-      - { "num": 1345, "name": "SLW4", "max_expected": 9 }
-      - { "num": 1346, "name": "SLW5", "max_expected": 9 }
-      - { "num": 1347, "name": "SLW6", "max_expected": 9 }
-      - { "num": 1348, "name": "SLW7", "max_expected": 9 }
-      - { "num": 1349, "name": "SLW8", "max_expected": 9 }
-      - { "num": 1350, "name": "SLW9", "max_expected": 9 }
-      - { "num": 1351, "name": "SMW1", "max_expected": 9 }
-      - { "num": 1352, "name": "SMW2", "max_expected": 9 }
-      - { "num": 1353, "name": "SMW3", "max_expected": 9 }
-      - { "num": 1354, "name": "SMW4", "max_expected": 9 }
-      - { "num": 1355, "name": "SMW5", "max_expected": 9 }
-      - { "num": 1356, "name": "SMW6", "max_expected": 9 }
-      - { "num": 1357, "name": "SMW7", "max_expected": 9 }
-      - { "num": 1358, "name": "SMW8", "max_expected": 9 }
-      - { "num": 1359, "name": "SMW9", "max_expected": 9 }
-      - { "num": 1360, "name": "SSW1", "max_expected": 9 }
-      - { "num": 1361, "name": "SSW2", "max_expected": 9 }
-      - { "num": 1362, "name": "SSW3", "max_expected": 9 }
-      - { "num": 1363, "name": "SSW4", "max_expected": 9 }
-      - { "num": 1364, "name": "SSW5", "max_expected": 9 }
-      - { "num": 1365, "name": "SSW6", "max_expected": 9 }
-      - { "num": 1366, "name": "SSW7", "max_expected": 9 }
-      - { "num": 1367, "name": "SSW8", "max_expected": 9 }
-      - { "num": 1368, "name": "SSW9", "max_expected": 9 }
-      - { "num": 1369, "name": "CLW1", "max_expected": 9 }
-      - { "num": 1370, "name": "CLW2", "max_expected": 9 }
-      - { "num": 1371, "name": "CLW3", "max_expected": 9 }
-      - { "num": 1372, "name": "CLW4", "max_expected": 9 }
-      - { "num": 1373, "name": "CLW5", "max_expected": 9 }
-      - { "num": 1374, "name": "CLW6", "max_expected": 9 }
-      - { "num": 1375, "name": "CLW7", "max_expected": 9 }
-      - { "num": 1376, "name": "CLW8", "max_expected": 9 }
-      - { "num": 1377, "name": "CLW9", "max_expected": 9 }
-      - { "num": 1378, "name": "CMW1", "max_expected": 9 }
-      - { "num": 1379, "name": "CMW2", "max_expected": 9 }
-      - { "num": 1380, "name": "CMW3", "max_expected": 9 }
-      - { "num": 1381, "name": "CMW4", "max_expected": 9 }
-      - { "num": 1382, "name": "CMW5", "max_expected": 9 }
-      - { "num": 1383, "name": "CMW6", "max_expected": 9 }
-      - { "num": 1384, "name": "CMW7", "max_expected": 9 }
-      - { "num": 1385, "name": "CMW8", "max_expected": 9 }
-      - { "num": 1386, "name": "CMW9", "max_expected": 9 }
-      - { "num": 1387, "name": "CSW1", "max_expected": 9 }
-      - { "num": 1388, "name": "CSW2", "max_expected": 9 }
-      - { "num": 1389, "name": "CSW3", "max_expected": 9 }
-      - { "num": 1390, "name": "CSW4", "max_expected": 9 }
-      - { "num": 1391, "name": "CSW5", "max_expected": 9 }
-      - { "num": 1392, "name": "CSW6", "max_expected": 9 }
-      - { "num": 1393, "name": "CSW7", "max_expected": 9 }
-      - { "num": 1394, "name": "CSW8", "max_expected": 9 }
-      - { "num": 1395, "name": "CSW9", "max_expected": 9 }
+      - { "num": 1289, "name": "EIGHT_S_SCI" }
+      - { "num": 1290, "name": "ENG" }
+      - { "num": 1315, "name": "NLW1" }
+      - { "num": 1316, "name": "NLW2" }
+      - { "num": 1317, "name": "NLW3" }
+      - { "num": 1318, "name": "NLW4" }
+      - { "num": 1319, "name": "NLW5" }
+      - { "num": 1320, "name": "NLW6" }
+      - { "num": 1321, "name": "NLW7" }
+      - { "num": 1322, "name": "NLW8" }
+      - { "num": 1323, "name": "NLW9" }
+      - { "num": 1324, "name": "NMW1" }
+      - { "num": 1325, "name": "NMW2" }
+      - { "num": 1326, "name": "NMW3" }
+      - { "num": 1327, "name": "NMW4" }
+      - { "num": 1328, "name": "NMW5" }
+      - { "num": 1329, "name": "NMW6" }
+      - { "num": 1330, "name": "NMW7" }
+      - { "num": 1331, "name": "NMW8" }
+      - { "num": 1332, "name": "NMW9" }
+      - { "num": 1333, "name": "NSW1" }
+      - { "num": 1334, "name": "NSW2" }
+      - { "num": 1335, "name": "NSW3" }
+      - { "num": 1336, "name": "NSW4" }
+      - { "num": 1337, "name": "NSW5" }
+      - { "num": 1338, "name": "NSW6" }
+      - { "num": 1339, "name": "NSW7" }
+      - { "num": 1340, "name": "NSW8" }
+      - { "num": 1341, "name": "NSW9" }
+      - { "num": 1342, "name": "SLW1" }
+      - { "num": 1343, "name": "SLW2" }
+      - { "num": 1344, "name": "SLW3" }
+      - { "num": 1345, "name": "SLW4" }
+      - { "num": 1346, "name": "SLW5" }
+      - { "num": 1347, "name": "SLW6" }
+      - { "num": 1348, "name": "SLW7" }
+      - { "num": 1349, "name": "SLW8" }
+      - { "num": 1350, "name": "SLW9" }
+      - { "num": 1351, "name": "SMW1" }
+      - { "num": 1352, "name": "SMW2" }
+      - { "num": 1353, "name": "SMW3" }
+      - { "num": 1354, "name": "SMW4" }
+      - { "num": 1355, "name": "SMW5" }
+      - { "num": 1356, "name": "SMW6" }
+      - { "num": 1357, "name": "SMW7" }
+      - { "num": 1358, "name": "SMW8" }
+      - { "num": 1359, "name": "SMW9" }
+      - { "num": 1360, "name": "SSW1" }
+      - { "num": 1361, "name": "SSW2" }
+      - { "num": 1362, "name": "SSW3" }
+      - { "num": 1363, "name": "SSW4" }
+      - { "num": 1364, "name": "SSW5" }
+      - { "num": 1365, "name": "SSW6" }
+      - { "num": 1366, "name": "SSW7" }
+      - { "num": 1367, "name": "SSW8" }
+      - { "num": 1368, "name": "SSW9" }
+      - { "num": 1369, "name": "CLW1" }
+      - { "num": 1370, "name": "CLW2" }
+      - { "num": 1371, "name": "CLW3" }
+      - { "num": 1372, "name": "CLW4" }
+      - { "num": 1373, "name": "CLW5" }
+      - { "num": 1374, "name": "CLW6" }
+      - { "num": 1375, "name": "CLW7" }
+      - { "num": 1376, "name": "CLW8" }
+      - { "num": 1377, "name": "CLW9" }
+      - { "num": 1378, "name": "CMW1" }
+      - { "num": 1379, "name": "CMW2" }
+      - { "num": 1380, "name": "CMW3" }
+      - { "num": 1381, "name": "CMW4" }
+      - { "num": 1382, "name": "CMW5" }
+      - { "num": 1383, "name": "CMW6" }
+      - { "num": 1384, "name": "CMW7" }
+      - { "num": 1385, "name": "CMW8" }
+      - { "num": 1386, "name": "CMW9" }
+      - { "num": 1387, "name": "CSW1" }
+      - { "num": 1388, "name": "CSW2" }
+      - { "num": 1389, "name": "CSW3" }
+      - { "num": 1390, "name": "CSW4" }
+      - { "num": 1391, "name": "CSW5" }
+      - { "num": 1392, "name": "CSW6" }
+      - { "num": 1393, "name": "CSW7" }
+      - { "num": 1394, "name": "CSW8" }
+      - { "num": 1395, "name": "CSW9" }
 
   - product_id: RATMS
     short_name: ATMS-SCIENCE-RDR
@@ -154,10 +156,10 @@ products:
     gran_len: 31997000
     sensor: ATMS
     apids:
-      - { "num": 515, "name": "CAL", "max_expected": 5 }
-      - { "num": 528, "name": "SCI", "max_expected": 1249 }
-      - { "num": 530, "name": "ENG_TEMP", "max_expected": 13 }
-      - { "num": 531, "name": "ENG_HS", "max_expected": 15 }
+      - { "num": 515, "name": "CAL" }
+      - { "num": 528, "name": "SCI" }
+      - { "num": 530, "name": "ENG_TEMP" }
+      - { "num": 531, "name": "ENG_HS" }
 
   - product_id: RONPS
     short_name: OMPS-NPSCIENCE-RDR
@@ -165,10 +167,10 @@ products:
     gran_len: 37405000
     sensor: OMPS-NP
     apids:
-      - { "num": 561, "name": "NP", "max_expected": 1536}
-      - { "num": 593, "name": "NP_RF", "max_expected": 1536}
-      - { "num": 609, "name": "NP_RF_CMP", "max_expected": 1536}
-      - { "num": 617, "name": "NP_CMP", "max_expected": 1536}
+      - { "num": 561, "name": "NP"}
+      - { "num": 593, "name": "NP_RF"}
+      - { "num": 609, "name": "NP_RF_CMP"}
+      - { "num": 617, "name": "NP_CMP"}
 
   - product_id: ROTCS
     short_name: OMPS-TCSCIENCE-RDR
@@ -176,21 +178,21 @@ products:
     gran_len: 37405000
     sensor: OMPS-TC
     apids:
-      - { "num": 560, "name": "NTC", "max_expected": 7936 }
-      - { "num": 592, "name": "NTC_RF", "max_expected": 7936 }
-      - { "num": 608, "name": "NTC_RF_CMP", "max_expected": 7936 }
-      - { "num": 616, "name": "NTC_CMP", "max_expected": 7936 }
+      - { "num": 560, "name": "NTC" }
+      - { "num": 592, "name": "NTC_RF" }
+      - { "num": 608, "name": "NTC_RF_CMP" }
+      - { "num": 616, "name": "NTC_CMP" }
 
-  # - product_id: ROLPS
-  #   short_name: OMPS-LPSCIENCE-RDR
-  #   type_id: SCIENCE
-  #   gran_len: 37437000
-  #   sensor: OMPS-LP
-  #   apids:
-  #     - { "num": 610, "name": "LP2_RF_CMP", "max_expected": 512}
-  #     - { "num": 611, "name": "LP1_RF_CMP", "max_expected": 512 }
-  #     - { "num": 618, "name": "LP2_CMP", "max_expected": 512 }
-  #     - { "num": 619, "name": "LP1_CMP", "max_expected": 512 }
+  - product_id: ROLPS
+    short_name: OMPS-LPSCIENCE-RDR
+    type_id: SCIENCE
+    gran_len: 37437000
+    sensor: OMPS-LP
+    apids:
+      - { "num": 610, "name": "LP2_RF_CMP"}
+      - { "num": 611, "name": "LP1_RF_CMP" }
+      - { "num": 618, "name": "LP2_CMP" }
+      - { "num": 619, "name": "LP1_CMP" }
 
   - product_id: RNSCA
     primary: false
@@ -199,6 +201,6 @@ products:
     sensor: SPACECRAFT
     gran_len: 20000000
     apids:
-      - { "num": 11, "name": "DIARY", "max_expected": 210 }
-      - { "num": 30, "name": "ACS10HZ", "max_expected": 210 }
-      - { "num": 37, "name": "ACS07SOH", "max_expected": 21 }
+      - { "num": 11, "name": "DIARY" }
+      - { "num": 30, "name": "ACS10HZ" }
+      - { "num": 37, "name": "ACS07SOH" }

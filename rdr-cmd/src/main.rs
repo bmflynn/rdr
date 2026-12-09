@@ -55,7 +55,7 @@ fn parse_valid_satellite(sat: &str) -> Result<String, String> {
     if valid_satellites.contains(&sat) {
         Ok(String::from(sat))
     } else {
-        Err(format! {"expected one of {}", valid_satellites.join(", ")})
+        Err(format!("expected one of {}", valid_satellites.join(", ")))
     }
 }
 

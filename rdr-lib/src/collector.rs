@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use ccsds::spacepacket::timecode::{PacketTimeDecoder, StaticTimeDecoder};
 use ccsds::spacepacket::{Apid, Packet, PacketGroup};
 use ccsds::timecode::cds;
-use tracing::{trace, warn};
+use tracing::{debug, trace, warn};
 
 use crate::{
     config::{ProductSpec, RdrSpec, SatSpec},
@@ -84,7 +84,7 @@ impl Collector {
 
             for ((_, packed_time), data) in &self.packed {
                 let packed_gran_start = packed_time.iet() as i64;
-
+                let mut data = data.clone();
                 if packed_gran_start > primary_gran_start - packed_gran_len
                     && packed_gran_start < primary_gran_end
                 {
@@ -95,6 +95,7 @@ impl Collector {
                             continue;
                         }
                     };
+                    debug!("collected packed: {}", data);
                     packed.push(rdr);
                 }
             }
@@ -139,10 +140,9 @@ impl Collector {
         if self.primary_ids.contains_key(prod_id) {
             {
                 let data = self.primary.entry(key).or_insert_with(|| {
-                    trace!(
+                    debug!(
                         "new primary granule product_id={} granule={:?}",
-                        product.product_id,
-                        gran_time,
+                        product.product_id, gran_time,
                     );
                     RdrData::new(&self.sat, product, &gran_time)
                 });
@@ -155,7 +155,7 @@ impl Collector {
                 product.product_id.clone(),
                 Time::from_iet(gran_time.iet() - product.gran_len * 2),
             );
-            if let Some(data) = self.primary.remove(&second_to_last_key) {
+            if let Some(mut data) = self.primary.remove(&second_to_last_key) {
                 let rdr = match data.compile() {
                     Ok(r) => r,
                     Err(err) => {
@@ -163,6 +163,7 @@ impl Collector {
                         return Ok(None);
                     }
                 };
+                debug!("collected primary: {}", data);
                 let packed = self.overlapping_packed_rdrs(&rdr)?;
                 let mut rdrs = vec![rdr];
                 rdrs.extend_from_slice(&packed);
@@ -174,10 +175,9 @@ impl Collector {
             assert!(self.packed_ids.contains(&product.product_id));
             // FIXME: Figure out how to clean up packed products
             let data = self.packed.entry(key).or_insert_with(|| {
-                trace!(
+                debug!(
                     "new packed granule product_id={} time={:?}",
-                    product.product_id,
-                    gran_time,
+                    product.product_id, gran_time,
                 );
                 RdrData::new(&self.sat, product, &gran_time)
             });
@@ -193,7 +193,7 @@ impl Collector {
         let mut finished = Vec::default();
         for (pid, time) in &keys {
             let key = (pid.clone(), time.clone());
-            let data = self
+            let mut data = self
                 .primary
                 .remove(&key)
                 .expect("exists because we created keys above");
@@ -205,6 +205,7 @@ impl Collector {
                 }
             };
 
+            debug!("collected primary: {}", data);
             let packed = self.overlapping_packed_rdrs(&rdr)?;
             let mut rdrs = vec![rdr];
             rdrs.extend_from_slice(&packed);
@@ -253,7 +254,7 @@ where
                 "should never get empty packet group"
             );
             let first = &group.packets[0];
-            let Ok(Some(epoch)) = self.time_decoder.decode(&first) else {
+            let Ok(Some(epoch)) = self.time_decoder.decode(first) else {
                 warn!("failed to decode time from {:?}", first);
                 return None;
             };

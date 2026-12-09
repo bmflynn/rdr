@@ -35,10 +35,10 @@ pub enum Error {
 
     #[error("Config invalid: {0}")]
     ConfigInvalid(String),
-    #[error("Failed to load config: {}", .source)]
+    #[error("Failed to load config: {}", .err)]
     ConfigLoad {
         #[from]
-        source: serde_yaml::Error,
+        err: serde_yaml::Error,
     },
     #[error("No config for {0}")]
     ConfigNotFound(String),

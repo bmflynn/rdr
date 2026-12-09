@@ -20,6 +20,13 @@ macro_rules! try_h5 {
     };
 }
 
+/// Try from u32 or panic
+macro_rules! tryu32 {
+    ($obj:expr) => {
+        u32::try_from($obj).expect(&format!("should convert to u32: {}", $obj))
+    };
+}
+
 macro_rules! from_bytes4 {
     ($type:ty, $dat:ident, $start:expr) => {
         <$type>::from_be_bytes([
@@ -135,6 +142,12 @@ pub struct RdrData {
     pub ap_storage_offset: i32,
 }
 
+impl Display for RdrData {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "RdrData<{:?}>", self.header)
+    }
+}
+
 impl RdrData {
     pub fn new(sat: &SatSpec, product: &ProductSpec, time: &Time) -> Self {
         Self {
@@ -181,36 +194,40 @@ impl RdrData {
     ///
     /// # Panics
     /// If structure counts overflow rdr structure types
-    pub fn compile(&self) -> Result<Rdr> {
-        let mut apids = self.apid_list.keys().collect::<Vec<_>>();
+    pub fn compile(&mut self) -> Result<Rdr> {
+        let mut apids = self.apid_list.keys().cloned().collect::<Vec<_>>();
         apids.sort_unstable();
-        let mut apid_list = self.apid_list.clone();
 
-        // Compute and set the packet_tracker_offset based on the APID-first-seen order.
-        let mut tracker_offset: u32 = 0;
+        // Compute the packet_tracker_start_idx for each ApidInfo
+        let mut packet_tracker_start_idx: u32 = 0;
         for apid in &apids {
-            let info = apid_list
+            let info = self
+                .apid_list
                 .get_mut(apid)
                 .expect("apid_list must be init'd in new");
-            info.pkt_tracker_start_idx = tracker_offset;
-            tracker_offset += info.pkts_reserved;
+            info.pkt_tracker_start_idx = tryu32!(packet_tracker_start_idx);
+            let num_trackers = tryu32!(self.trackers.get(apid).unwrap_or(&vec![]).len());
+            packet_tracker_start_idx += num_trackers;
+            info.pkts_reserved = num_trackers;
+            info.pkts_received = num_trackers;
+            debug!(?info);
         }
 
         // Fill out computed header fields
-        let mut header = self.header.clone();
-        header.pkt_tracker_offset = header.apid_list_offset
-            + u32::try_from(self.apid_list.len() * ApidInfo::LEN).map_err(RdrError::IntError)?;
-        let tracker_count: u32 = self.apid_list.values().map(|info| info.pkts_reserved).sum();
-        header.ap_storage_offset =
-            header.pkt_tracker_offset + tracker_count * PacketTracker::LEN as u32;
-        header.next_pkt_position = self.ap_storage_offset as u32;
+        self.header.pkt_tracker_offset =
+            self.header.apid_list_offset + tryu32!(self.apid_list.len() * ApidInfo::LEN);
+        let total_reserved: u32 = self.apid_list.values().map(|info| info.pkts_reserved).sum();
+        self.header.ap_storage_offset =
+            self.header.pkt_tracker_offset + total_reserved * PacketTracker::LEN as u32;
+        self.header.next_pkt_position = self.ap_storage_offset as u32;
 
         // Start by writing static header
-        let mut data = Vec::from(header.as_bytes());
+        let mut data = Vec::from(self.header.as_bytes());
 
         // Write apid list in the order in which apids were first seen.
         for apid in &apids {
-            let info = apid_list
+            let info = self
+                .apid_list
                 .get(apid)
                 .expect("apid_list must be init'd in new");
 
@@ -220,7 +237,7 @@ impl RdrData {
         // Write trackers. This must be done in apid list order because that's how we set the
         // info.pkt_tracker_start_idx above.
         for apid in apids {
-            let info = self.apid_list.get(apid).unwrap();
+            let info = self.apid_list.get(&apid).unwrap();
             let Some(trackers) = self.trackers.get(&apid) else {
                 continue;
             };
@@ -728,7 +745,7 @@ impl From<&ApidSpec> for ApidInfo {
             name: value.name.clone(),
             value: value.num.into(),
             pkt_tracker_start_idx: 0,
-            pkts_reserved: u32::try_from(value.max_expected).unwrap(),
+            pkts_reserved: 0,
             pkts_received: 0,
         }
     }

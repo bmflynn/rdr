@@ -37,7 +37,6 @@ pub struct SatSpec {
 pub struct ApidSpec {
     pub num: Apid,
     pub name: String,
-    pub max_expected: usize,
 }
 
 #[derive(Debug, Clone, Deserialize)]
