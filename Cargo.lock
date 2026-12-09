@@ -731,7 +731,7 @@ dependencies = [
 
 [[package]]
 name = "rdr"
-version = "0.1.0-beta.5"
+version = "0.1.0-beta.6"
 dependencies = [
  "ccsds",
  "glob",
@@ -748,7 +748,7 @@ dependencies = [
 
 [[package]]
 name = "rdr-cmd"
-version = "0.1.0-beta.5"
+version = "0.1.0-beta.6"
 dependencies = [
  "anyhow",
  "ccsds",
