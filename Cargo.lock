@@ -137,8 +137,8 @@ dependencies = [
 
 [[package]]
 name = "ccsds"
-version = "0.2.0-beta.11"
-source = "git+https://github.com/bmflynn/ccsds-rs.git?tag=0.2.0-beta.11#5b4f074d567f31da706e36c0fe3fe9ae418395e4"
+version = "0.2.0-beta.12"
+source = "git+https://github.com/bmflynn/ccsds-rs.git?tag=0.2.0-beta.12#032f933990edc6ba9822ceed0ce135f3c4836a99"
 dependencies = [
  "crossbeam",
  "hifitime",
