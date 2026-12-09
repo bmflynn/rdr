@@ -238,7 +238,33 @@ impl RdrData {
             data.extend_from_slice(&pkt.data);
         }
 
+        zeropad_data_for_cspp_sdr_compat(&self.header, &mut data);
+
         Rdr::from_data(self, data)
+    }
+}
+
+/// Pad data to a size compatable with CSPP SDR 4.1. This is apparently only necessary for ATMS
+/// seemingly because something to do with this RDR gen process results in an RDR blob of a
+/// size that is not supported.
+///
+/// See adl_dms_record_filter.py in CSPP SDR 4.1
+fn zeropad_data_for_cspp_sdr_compat(header: &StaticHeader, data: &mut Vec<u8>) {
+    const ATMS_RTSTPS_SIZE: usize = 111104;
+    const ATMS_IDPS_SIZE: usize = 111042;
+    let expected_size: usize = match header.sensor.as_str() {
+        "ATMS" => {
+            if data.len() > ATMS_RTSTPS_SIZE {
+                ATMS_IDPS_SIZE
+            } else {
+                ATMS_RTSTPS_SIZE
+            }
+        }
+        _ => return,
+    };
+    let need = expected_size - data.len();
+    if need > 0 {
+        data.extend_from_slice(&vec![0u8; need]);
     }
 }
 
